@@ -4,371 +4,429 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أداء الأنظمة | فحص المباني وإدارة المرافق وخدمات الطاقة والخدمات الهندسية</title>
-<meta name="description" content="مؤسسة أداء الأنظمة: فحص الشقق والفلل قبل الاستلام حسب الطلب، إدارة وصيانة المرافق، وخدمات الطاقة، والخدمات الهندسية. نخدم جدة والرياض والدمام.">
+<meta name="description" content="مؤسسة أداء الأنظمة: فحص المباني قبل الاستلام، إدارة وصيانة المرافق، خدمات الطاقة، والخدمات الهندسية. نخدم جدة والرياض والدمام.">
+<meta name="theme-color" content="#0c2424">
+<meta property="og:title" content="أداء الأنظمة | شريكك في أداء مبناك">
+<meta property="og:description" content="فحص المباني، إدارة المرافق، خدمات الطاقة، والخدمات الهندسية في جدة والرياض والدمام.">
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#2c6b6b;--teal-d:#1d4a4a;--teal-dd:#123333;--gold:#c9a24a;--gold-l:#e8cf8f;--ink:#1c2626;--muted:#5b6b6b;--bg:#f7f5f0;--card:#fff}
+:root{--teal:#2c6b6b;--teal-d:#1a4545;--deep:#0c2424;--deeper:#071818;--gold:#c9a24a;--gold-l:#ecd59a;--ink:#162020;--muted:#5d6c6c;--bg:#f6f3ec;--line:#e6e0d1}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:17px}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:17px;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:50;background:rgba(18,51,51,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,74,.25)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
-header img{height:44px}
-nav a{color:#e6efef;margin:0 12px;font-weight:500;font-size:15px}
-nav a:hover{color:var(--gold-l)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:40px;font-weight:700;font-size:16px;transition:.2s;cursor:pointer;border:0;font-family:inherit}
-.btn-gold{background:linear-gradient(135deg,var(--gold),#b38a33);color:#fff;box-shadow:0 8px 24px rgba(201,162,74,.35)}
-.btn-gold:hover{transform:translateY(-2px)}
-.btn-line{border:1.5px solid rgba(255,255,255,.6);color:#fff}
-.btn-line:hover{background:rgba(255,255,255,.1)}
-.hero{position:relative;color:#fff;padding:110px 0 120px;overflow:hidden;
- background:radial-gradient(ellipse at 15% 20%,rgba(201,162,74,.22),transparent 55%),linear-gradient(160deg,var(--teal-dd) 0%,var(--teal-d) 45%,var(--teal) 100%)}
-.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 28px);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.eyebrow{display:inline-block;color:var(--gold-l);border:1px solid rgba(232,207,143,.45);padding:4px 16px;border-radius:30px;font-size:14px;margin-bottom:18px}
-.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.25;font-weight:800;margin-bottom:18px}
-.hero h1 span{color:var(--gold-l)}
-.hero p.lead{font-size:20px;color:#d7e6e6;max-width:600px;margin-bottom:32px}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.price-card{background:rgba(255,255,255,.07);border:1px solid rgba(232,207,143,.35);border-radius:22px;padding:30px;backdrop-filter:blur(4px)}
-.price-card h3{color:var(--gold-l);font-size:18px;margin-bottom:14px}
-.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
-.price-row:last-of-type{border:0}
-.price-row b{font-size:34px;color:#fff}.price-row small{color:var(--gold-l);font-size:15px;margin-right:4px}
-.price-card .note{font-size:13px;color:#b9cfcf;margin-top:8px}
-.trust{background:#fff;border-bottom:1px solid #e7e2d6}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
-.trust div{padding:26px 10px}
-.trust b{display:block;font-size:30px;color:var(--teal);font-weight:800}
-.trust span{color:var(--muted);font-size:15px}
-section{padding:90px 0}
-.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
-.sec-head .k{color:var(--gold);font-weight:700;letter-spacing:.5px}
-.sec-head h2{font-size:clamp(28px,3.6vw,40px);color:var(--teal-dd);line-height:1.35;margin:6px 0 12px}
-.sec-head p{color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.svc{background:var(--card);border-radius:20px;padding:34px 28px;border:1px solid #ebe6da;position:relative;transition:.25s}
-.svc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,51,51,.09)}
-.svc .ic{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:grid;place-items:center;margin-bottom:18px}
-.svc .ic svg{width:28px;height:28px;stroke:var(--gold-l);fill:none;stroke-width:1.8}
-.svc h3{font-size:22px;color:var(--teal-dd);margin-bottom:8px}
-.svc p{color:var(--muted);font-size:16px;margin-bottom:14px}
-.svc ul{list-style:none}.svc li{padding:3px 22px 3px 0;position:relative;font-size:15px}
-.svc li:before{content:"";position:absolute;right:0;top:13px;width:10px;height:2px;background:var(--gold)}
-.svc .tag{position:absolute;top:22px;left:22px;background:#f6edd6;color:#8a6a22;font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px}
-.pricing{background:linear-gradient(180deg,#fff, var(--bg))}
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:900px;margin:0 auto}
-.plan{background:#fff;border-radius:24px;padding:38px 32px;border:1px solid #e6e0d1;text-align:center}
-.plan.feat{background:linear-gradient(160deg,var(--teal-dd),var(--teal));color:#fff;border-color:var(--gold)}
-.plan h3{font-size:22px}.plan .amt{font-size:54px;font-weight:800;color:var(--teal);margin:8px 0 0}
-.plan.feat .amt{color:var(--gold-l)}
-.plan .sub{font-size:14px;opacity:.75;margin-bottom:20px}
-.plan ul{list-style:none;text-align:right;margin:0 auto 26px;max-width:300px}
-.plan li{padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:15px}
-.plan.feat li{border-color:rgba(255,255,255,.12)}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-a.svc{display:block}.svc .more{color:var(--gold);font-weight:700;font-size:15px}
-.pill-row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:18px;font-weight:500}
-.pill-row:last-child{border:0}.pill-row b{color:var(--gold-l);font-size:22px}.pill-row:hover span{color:var(--gold-l)}
-.detail{background:#fff}.detail.alt{background:var(--bg)}
-.drow{display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:center}
-.dtext .k{color:var(--gold);font-weight:700}.dtext h2{font-size:clamp(26px,3.2vw,36px);color:var(--teal-dd);margin:4px 0 10px;line-height:1.35}
-.dtext>p{color:var(--muted);margin-bottom:20px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
-.cols h4{color:var(--teal);margin-bottom:6px}.cols ul{list-style:none}.cols li{padding:3px 20px 3px 0;position:relative;font-size:15.5px}
-.cols li:before{content:"";position:absolute;right:0;top:14px;width:10px;height:2px;background:var(--gold)}
-.small-note{font-size:13.5px;color:var(--muted);margin:-8px 0 18px}
-.dvis{aspect-ratio:1;border-radius:28px;background:radial-gradient(circle at 30% 20%,rgba(201,162,74,.3),transparent 60%),linear-gradient(150deg,var(--teal),var(--teal-dd));color:#d7e6e6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:6px}
-.dvis .big{font-size:84px;font-weight:800;color:var(--gold-l);line-height:1}
-.dvis svg{width:84px;height:84px;stroke:var(--gold-l);fill:none;stroke-width:1.4}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-.step{background:#fff;border-radius:18px;padding:28px 22px;border-top:4px solid var(--gold);counter-increment:s}
-.step:before{content:counter(s);display:block;font-size:38px;font-weight:800;color:var(--teal);line-height:1}
-.step h4{font-size:19px;margin:10px 0 4px;color:var(--teal-dd)}.step p{color:var(--muted);font-size:15px}
-.creds{background:var(--teal-dd);color:#fff}
-.creds .sec-head h2{color:#fff}.creds .sec-head p{color:#b9cfcf}
-.cred{background:rgba(255,255,255,.06);border:1px solid rgba(232,207,143,.3);border-radius:20px;padding:30px;text-align:center}
-.cred .badge{width:70px;height:70px;border-radius:50%;margin:0 auto 14px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold-l);font-weight:800;font-size:20px}
-.cred h3{font-size:20px;margin-bottom:6px}.cred p{color:#b9cfcf;font-size:15px}
-.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.city{border-radius:20px;padding:40px 26px;color:#fff;text-align:center;background:linear-gradient(150deg,var(--teal),var(--teal-dd));position:relative;overflow:hidden}
-.city:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid rgba(232,207,143,.35);left:-50px;bottom:-60px}
-.city h3{font-size:30px;color:var(--gold-l)}.city p{color:#d4e3e3;font-size:15px}
-.faq{max-width:820px;margin:0 auto}
-.faq details{background:#fff;border-radius:14px;margin-bottom:12px;border:1px solid #e9e3d5;padding:18px 22px}
-.faq summary{font-weight:700;cursor:pointer;color:var(--teal-dd);list-style:none}
-.faq summary:after{content:"+";float:left;color:var(--gold);font-size:22px;line-height:1}
-.faq details[open] summary:after{content:"–"}
-.faq p{color:var(--muted);margin-top:8px}
-.contact .box{display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border-radius:26px;overflow:hidden;border:1px solid #e6e0d1}
-.contact .info{background:linear-gradient(160deg,var(--teal-dd),var(--teal));color:#fff;padding:44px 36px}
-.contact .info h3{font-size:26px;margin-bottom:10px}
-.contact .info p{color:#cfe0e0;margin-bottom:24px}
-.contact .info a.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:500}
-.contact .info a.row span{color:var(--gold-l);font-size:14px;min-width:64px}
-form{padding:40px 36px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+::selection{background:var(--gold);color:#fff}
+/* progress + header */
+#prog{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-l),var(--gold));z-index:100}
+header{position:fixed;inset:0 0 auto 0;z-index:90;transition:.35s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;transition:.35s}
+header.solid{background:rgba(7,24,24,.86);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+header.solid .wrap{height:70px}
+header .logo img{height:46px;display:block}
+nav{display:flex;gap:4px}
+nav a{color:#dbe8e8;font-weight:500;font-size:15px;padding:8px 14px;border-radius:30px;transition:.2s}
+nav a:hover,nav a.on{color:var(--deep);background:var(--gold-l)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:50px;font-weight:700;font-size:16px;transition:.25s;cursor:pointer;border:0;font-family:inherit;position:relative;overflow:hidden}
+.btn-gold{background:linear-gradient(135deg,#d9b560,var(--gold) 50%,#a9812c);color:#fff;box-shadow:0 10px 30px rgba(201,162,74,.35)}
+.btn-gold:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(120%);transition:.7s}
+.btn-gold:hover:after{transform:translateX(-120%)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(201,162,74,.45)}
+.btn-ghost{border:1.5px solid rgba(236,213,154,.55);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(236,213,154,.12)}
+.btn svg{width:20px;height:20px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid rgba(236,213,154,.4);background:none;cursor:pointer;position:relative}
+.burger span,.burger:before,.burger:after{content:"";position:absolute;right:12px;left:12px;height:2px;background:var(--gold-l);transition:.3s}
+.burger:before{top:15px}.burger span{top:22px}.burger:after{top:29px}
+.menu-open .burger:before{top:22px;transform:rotate(45deg)}.menu-open .burger span{opacity:0}.menu-open .burger:after{top:22px;transform:rotate(-45deg)}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--deeper);padding:130px 0 90px}
+#mesh{position:absolute;inset:0;width:100%;height:100%}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 30%,rgba(201,162,74,.18),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(44,107,107,.55),transparent 60%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(236,213,154,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(236,213,154,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%}
+.chip{display:inline-flex;align-items:center;gap:10px;color:var(--gold-l);border:1px solid rgba(236,213,154,.35);padding:6px 18px;border-radius:40px;font-size:14px;background:rgba(236,213,154,.06);margin-bottom:24px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,162,74,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(201,162,74,0)}100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}}
+.hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.18;font-weight:900;margin-bottom:22px;letter-spacing:-.5px}
+.hero h1 .gl{color:var(--gold);text-shadow:0 0 40px rgba(201,162,74,.35)}
+.rot{display:inline-block;min-width:4ch;color:var(--gold-l);border-bottom:3px solid var(--gold);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(12px)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#c4d7d7;max-width:610px;margin-bottom:36px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{position:relative;border-radius:28px;padding:30px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(236,213,154,.25);backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.35);transform-style:preserve-3d;transition:transform .2s}
+.hero-card h3{color:var(--gold-l);font-size:15px;font-weight:700;letter-spacing:.5px;margin-bottom:10px}
+.hc-row{display:flex;align-items:center;gap:16px;padding:16px 12px;border-radius:16px;transition:.25s;cursor:pointer}
+.hc-row:hover{background:rgba(236,213,154,.09);transform:translateX(-6px)}
+.hc-row .n{font-size:13px;color:var(--gold);font-weight:800;width:26px}
+.hc-row .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(236,213,154,.1);border:1px solid rgba(236,213,154,.25);flex:none}
+.hc-row .ic svg{width:22px;height:22px;stroke:var(--gold-l);fill:none;stroke-width:1.7}
+.hc-row b{font-size:17px;display:block;line-height:1.4}.hc-row small{color:#9fbcbc;font-size:13.5px}
+.hc-row .ar{margin-right:auto;color:var(--gold);transition:.25s}
+.hc-row:hover .ar{transform:translateX(-4px)}
+.scroll-cue{position:absolute;bottom:26px;right:50%;transform:translateX(50%);z-index:2;width:28px;height:46px;border:2px solid rgba(236,213,154,.5);border-radius:20px}
+.scroll-cue:after{content:"";position:absolute;top:8px;right:50%;margin-right:-2px;width:4px;height:8px;border-radius:4px;background:var(--gold-l);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+/* marquee */
+.marquee{background:var(--gold);color:var(--deep);overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;font-size:17px}
+.marquee .track{display:inline-flex;gap:46px;animation:mq 32s linear infinite;padding-left:46px}
+.marquee span{display:inline-flex;align-items:center;gap:46px}
+.marquee span:after{content:"✦";opacity:.6}
+@keyframes mq{to{transform:translateX(50%)}}
+/* stats */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:38px 16px;text-align:center;position:relative}
+.stat+.stat:before{content:"";position:absolute;right:0;top:28%;height:44%;width:1px;background:var(--line)}
+.stat b{display:block;font-size:44px;font-weight:900;color:var(--teal);line-height:1.1}
+.stat span{color:var(--muted);font-size:15px}
+/* sections */
+section{padding:110px 0;position:relative}
+.head{max-width:760px;margin:0 auto 60px;text-align:center}
+.k{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:14.5px;letter-spacing:.6px;margin-bottom:8px}
+.k:before,.k:after{content:"";width:26px;height:2px;background:var(--gold);opacity:.6}
+.head h2{font-size:clamp(30px,3.8vw,46px);color:var(--deep);line-height:1.3;font-weight:900;margin-bottom:12px}
+.head p{color:var(--muted);font-size:18px}
+/* services tabs */
+.svc-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:stretch}
+.tabs{display:flex;flex-direction:column;gap:12px}
+.tab{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:20px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.3s;text-align:right;font-family:inherit;font-size:inherit;color:inherit;position:relative;overflow:hidden}
+.tab:before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--gold);transform:scaleY(0);transition:.3s}
+.tab:hover{border-color:#d8cfb8;transform:translateX(-4px)}
+.tab.on{background:linear-gradient(135deg,var(--deep),var(--teal-d));color:#fff;border-color:transparent;box-shadow:0 18px 40px rgba(12,36,36,.25)}
+.tab.on:before{transform:scaleY(1)}
+.tab .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--teal-d));flex:none;transition:.3s}
+.tab.on .ic{background:rgba(236,213,154,.14);border:1px solid rgba(236,213,154,.35)}
+.tab .ic svg{width:26px;height:26px;stroke:var(--gold-l);fill:none;stroke-width:1.7}
+.tab b{font-size:19px;display:block;line-height:1.4}.tab small{font-size:14px;color:var(--muted)}
+.tab.on small{color:#a9c6c6}
+.tab .num{margin-right:auto;font-size:28px;font-weight:900;color:#e9e3d4;transition:.3s}
+.tab.on .num{color:rgba(236,213,154,.35)}
+.panel{background:#fff;border-radius:28px;border:1px solid var(--line);padding:42px;position:relative;overflow:hidden;min-height:100%}
+.panel:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;left:-140px;top:-140px;background:radial-gradient(circle,rgba(201,162,74,.16),transparent 70%)}
+.pane{display:none;position:relative;animation:fadeUp .5s both}
+.pane.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pane .tag{display:inline-block;background:#f5ecd5;color:#8b6a22;font-weight:700;font-size:13.5px;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+.pane h3{font-size:clamp(24px,2.6vw,32px);color:var(--deep);font-weight:900;line-height:1.35;margin-bottom:10px}
+.pane>p{color:var(--muted);margin-bottom:24px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.feat div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--bg);font-size:15.5px;font-weight:500;line-height:1.6;transition:.25s}
+.feat div:hover{background:#efe8d8}
+.feat svg{width:20px;height:20px;flex:none;margin-top:3px;stroke:var(--gold);fill:none;stroke-width:2.4}
+.for{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.for span{border:1px solid var(--line);border-radius:30px;padding:5px 14px;font-size:14px;color:var(--teal-d)}
+.note{font-size:13.5px;color:var(--muted);margin:-12px 0 20px}
+/* why */
+.why{background:var(--deep);color:#fff;overflow:hidden}
+.why .head h2{color:#fff}.why .head p{color:#a9c6c6}
+.why .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.wcard{position:relative;border-radius:24px;padding:34px 30px;background:rgba(255,255,255,.04);border:1px solid rgba(236,213,154,.18);overflow:hidden;transition:.3s}
+.wcard:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,50%),rgba(236,213,154,.14),transparent 45%);opacity:0;transition:.3s}
+.wcard:hover:before{opacity:1}
+.wcard:hover{border-color:rgba(236,213,154,.45);transform:translateY(-4px)}
+.wcard .ic{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;margin-bottom:18px}
+.wcard .ic svg{width:26px;height:26px;stroke:var(--gold-l);fill:none;stroke-width:1.7}
+.wcard h3{font-size:21px;margin-bottom:6px;position:relative}.wcard p{color:#a9c6c6;font-size:15.5px;position:relative}
+/* process */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.timeline .bar{position:absolute;top:34px;right:12%;left:12%;height:3px;background:var(--line);border-radius:3px}
+.timeline .bar i{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:3px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.timeline.in .bar i{width:100%}
+.st{text-align:center;position:relative}
+.st .dot{width:70px;height:70px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--teal);background:#fff;border:3px solid var(--line);position:relative;z-index:1;transition:.5s}
+.timeline.in .st .dot{border-color:var(--gold);color:var(--deep);box-shadow:0 0 0 8px rgba(201,162,74,.12)}
+.st h4{font-size:20px;color:var(--deep);margin-bottom:4px}.st p{color:var(--muted);font-size:15.5px;max-width:240px;margin:0 auto}
+/* creds + cities */
+.creds{background:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cred{border-radius:24px;padding:34px 28px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#fbf9f4);text-align:center;transition:.3s}
+.cred:hover{transform:translateY(-5px);box-shadow:0 22px 50px rgba(12,36,36,.08);border-color:#dccfae}
+.cred .badge{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--deep);background:conic-gradient(from 140deg,var(--gold-l),var(--gold),#a9812c,var(--gold-l));position:relative}
+.cred .badge:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.cred .badge span{position:relative;z-index:1}
+.cred h3{font-size:20px;color:var(--deep);margin-bottom:4px}.cred p{color:var(--muted);font-size:15px}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.city{position:relative;border-radius:26px;padding:44px 30px;color:#fff;overflow:hidden;background:linear-gradient(150deg,var(--teal),var(--deep));min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;transition:.35s}
+.city:hover{transform:translateY(-6px)}
+.city svg.sky{position:absolute;inset:auto 0 0 0;width:100%;height:60%;opacity:.16;transition:.5s}
+.city:hover svg.sky{opacity:.3;transform:scale(1.04)}
+.city .pin{position:absolute;top:24px;right:26px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,162,74,.25)}
+.city h3{font-size:34px;font-weight:900;color:var(--gold-l);position:relative}.city p{color:#cfe0e0;font-size:15px;position:relative}
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;transition:.3s}
+.q.open{border-color:#d9c995;box-shadow:0 12px 30px rgba(12,36,36,.06)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;background:none;border:0;font-family:inherit;font-size:18px;font-weight:700;color:var(--deep);cursor:pointer;text-align:right}
+.q button i{width:32px;height:32px;border-radius:50%;flex:none;background:var(--bg);position:relative;transition:.3s}
+.q button i:before,.q button i:after{content:"";position:absolute;top:50%;right:50%;width:12px;height:2px;margin:-1px -6px 0 0;background:var(--gold);transition:.3s}
+.q button i:after{transform:rotate(90deg)}
+.q.open button i{background:var(--gold)}.q.open button i:before,.q.open button i:after{background:#fff}.q.open button i:after{transform:rotate(0)}
+.q .a{max-height:0;transition:max-height .4s ease}
+.q .a p{padding:0 26px 22px;color:var(--muted)}
+/* contact */
+.contact{background:linear-gradient(180deg,var(--bg),#efe9dc)}
+.cbox{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(12,36,36,.12)}
+.cinfo{background:linear-gradient(160deg,var(--deeper),var(--teal-d));color:#fff;padding:48px 40px;position:relative;overflow:hidden}
+.cinfo:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(236,213,154,.2);left:-120px;bottom:-120px;box-shadow:0 0 0 40px rgba(236,213,154,.03),0 0 0 80px rgba(236,213,154,.02)}
+.cinfo h3{font-size:28px;font-weight:900;margin:18px 0 8px}.cinfo>p{color:#b5cfcf;margin-bottom:22px}
+.crow{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);position:relative;z-index:1;transition:.2s}
+.crow:hover{padding-right:6px}
+.crow .ic{width:42px;height:42px;border-radius:12px;background:rgba(236,213,154,.1);display:grid;place-items:center;flex:none}
+.crow .ic svg{width:20px;height:20px;stroke:var(--gold-l);fill:none;stroke-width:1.8}
+.crow small{display:block;color:#9fbcbc;font-size:13px;line-height:1.3}.crow b{font-weight:700}
+form{padding:44px 40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 form .full{grid-column:1/-1}
-label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
-input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d9d3c4;border-radius:12px;font-family:inherit;font-size:16px;background:#fbfaf7}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
-textarea{min-height:96px;resize:vertical}
-form .btn{justify-content:center}
-.form-note{font-size:13px;color:var(--muted)}
-footer{background:#0e2828;color:#9fb8b8;padding:40px 0 24px;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer img{height:40px}
-.wa-float{position:fixed;bottom:22px;left:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.wa-float svg{width:34px;height:34px;fill:#fff}
+.fld{position:relative}
+.fld input,.fld select,.fld textarea{width:100%;padding:22px 16px 8px;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:16px;background:#fbfaf6;transition:.2s;color:var(--ink);appearance:none}
+.fld textarea{min-height:110px;resize:vertical}
+.fld label{position:absolute;right:16px;top:15px;font-size:15px;color:var(--muted);pointer-events:none;transition:.2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(201,162,74,.12)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label,.fld select+label{top:4px;font-size:12px;color:var(--gold)}
+.svc-pick{display:flex;flex-wrap:wrap;gap:8px}
+.svc-pick label{position:static;cursor:pointer}
+.svc-pick input{display:none}
+.svc-pick span{display:inline-block;padding:9px 16px;border-radius:30px;border:1.5px solid var(--line);font-size:14.5px;font-weight:500;transition:.2s;background:#fbfaf6}
+.svc-pick input:checked+span{background:var(--deep);color:#fff;border-color:var(--deep)}
+.lbl{font-size:14px;color:var(--muted);margin-bottom:8px;display:block}
+.form-note{font-size:13.5px;color:var(--muted);text-align:center}
+.form-note a{color:var(--teal);font-weight:700;text-decoration:underline}
+/* footer */
+footer{background:var(--deeper);color:#8fabab;padding:60px 0 28px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer img{height:48px;margin-bottom:14px}
+footer h5{color:var(--gold-l);font-size:15px;margin-bottom:10px}
+footer li{list-style:none;padding:3px 0}footer li a:hover{color:var(--gold-l)}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:22px;font-size:13.5px}
+/* floating */
+.wa{position:fixed;bottom:24px;left:24px;z-index:80;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.3s}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.2s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:34px;height:34px;fill:#fff}
+.wa .tip{position:absolute;left:74px;white-space:nowrap;background:#fff;color:var(--deep);font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none}
+.wa:hover .tip{opacity:1;transform:none}
+.totop{position:fixed;bottom:98px;left:31px;z-index:80;width:48px;height:48px;border-radius:50%;background:var(--deep);border:1px solid rgba(236,213,154,.4);display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:.3s;cursor:pointer}
+.totop.show{opacity:1;transform:none}
+.totop svg{width:20px;height:20px;stroke:var(--gold-l);fill:none;stroke-width:2.2}
 .en{direction:ltr;unicode-bidi:embed}
-@media(max-width:900px){
- nav{display:none}
- .hero .wrap,.contact .box{grid-template-columns:1fr}
- .grid3,.cities,.drow,.cols{grid-template-columns:1fr}
- .grid4{grid-template-columns:1fr 1fr}
- .dvis{display:none}
- .plans{grid-template-columns:1fr}
- .steps,.trust .wrap{grid-template-columns:1fr 1fr}
- form{grid-template-columns:1fr}
- section{padding:64px 0}.hero{padding:70px 0 80px}
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:980px){
+ nav{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:rgba(7,24,24,.97);padding:16px 24px 26px;gap:4px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:.3s}
+ .menu-open nav{opacity:1;visibility:visible;transform:none}
+ nav a{padding:12px 16px;font-size:17px}
+ .burger{display:block}
+ header .hdr-cta{display:none}
+ header{background:rgba(7,24,24,.86);backdrop-filter:blur(14px)}
+ header .wrap{height:70px}
+ .hero .wrap,.svc-wrap,.cbox{grid-template-columns:1fr}
+ .hero{min-height:auto;padding:120px 0 80px}
+ .why .grid,.cgrid,.cities{grid-template-columns:1fr}
+ .stats .wrap{grid-template-columns:1fr 1fr}
+ .stat:nth-child(3):before{display:none}
+ .timeline{grid-template-columns:1fr 1fr;row-gap:40px}.timeline .bar{display:none}
+ .feat{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}
+ form{grid-template-columns:1fr;padding:32px 24px}.cinfo{padding:40px 28px}
+ .panel{padding:30px 24px}
+ section{padding:80px 0}
+ .scroll-cue{display:none}
 }
 </style>
 </head>
 <body>
+<div id="prog"></div>
 
-<header>
+<header id="hdr">
  <div class="wrap">
-  <a href="#top"><img src="logo-white.webp" alt="أداء الأنظمة"></a>
-  <nav>
-   <a href="#services">خدماتنا</a><a href="#inspection">فحص المباني</a><a href="#fm">إدارة المرافق</a><a href="#energy">الطاقة</a><a href="#engineering">الخدمات الهندسية</a><a href="#creds">اعتماداتنا</a><a href="#contact">تواصل معنا</a>
+  <a class="logo" href="#top"><img src="logo-white.webp" alt="أداء الأنظمة"></a>
+  <nav id="nav">
+   <a href="#services">خدماتنا</a><a href="#why">لماذا نحن</a><a href="#how">آلية العمل</a><a href="#creds">اعتماداتنا</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل معنا</a>
   </nav>
-  <a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>
+  <a class="btn btn-gold hdr-cta" href="#contact">اطلب عرض سعر</a>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span></button>
  </div>
 </header>
 
 <main id="top">
 <section class="hero">
+ <canvas id="mesh"></canvas>
+ <div class="grid-bg"></div>
  <div class="wrap">
   <div>
-   <span class="eyebrow">جدة • الرياض • الدمام</span>
-   <h1>شريكك في <span>أداء</span> مبناك<br>من الاستلام للتشغيل</h1>
-   <p class="lead">مؤسسة أداء الأنظمة تقدم حلولاً متكاملة للمباني: فحص المباني قبل الاستلام، وإدارة وصيانة المرافق، وخدمات الطاقة، والخدمات الهندسية. فريق واحد يتابع مبناك بمعايير واضحة وتقارير موثقة.</p>
-   <div class="ctas">
-    <a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>
-    <a class="btn btn-line" href="https://wa.me/966544154030" target="_blank" rel="noopener">تواصل واتساب</a>
+   <span class="chip rv"><i></i>نخدم جدة • الرياض • الدمام</span>
+   <h1 class="rv d1">شريكك في <span class="gl">أداء</span> مبناك<br><span class="rot" id="rot">فحصاً</span> وتشغيلاً باحتراف</h1>
+   <p class="lead rv d2">حلول متكاملة للمباني تحت سقف واحد: فحص المباني قبل الاستلام، وإدارة وصيانة المرافق، وخدمات الطاقة، والخدمات الهندسية. معايير واضحة وتقارير موثقة في كل خطوة.</p>
+   <div class="ctas rv d3">
+    <a class="btn btn-gold" href="#contact">اطلب عرض سعر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    <a class="btn btn-ghost" href="https://wa.me/966544154030" target="_blank" rel="noopener">تواصل واتساب</a>
    </div>
   </div>
-  <div class="price-card pillars-card">
+  <div class="hero-card rv d2" id="tilt">
    <h3>خدماتنا الأربع</h3>
-   <a class="pill-row" href="#inspection"><b>01</b><span>فحص المباني قبل الاستلام</span></a>
-   <a class="pill-row" href="#fm"><b>02</b><span>إدارة وصيانة المرافق</span></a>
-   <a class="pill-row" href="#energy"><b>03</b><span>خدمات الطاقة</span></a>
-   <a class="pill-row" href="#engineering"><b>04</b><span>الخدمات الهندسية</span></a>
+   <a class="hc-row" data-go="0"><span class="n">01</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span><b>فحص المباني</b><small>قبل الاستلام بتقرير مصوّر</small></span><span class="ar">←</span></a>
+   <a class="hc-row" data-go="1"><span class="n">02</span><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><span><b>إدارة المرافق</b><small>تشغيل وصيانة وقائية وتصحيحية</small></span><span class="ar">←</span></a>
+   <a class="hc-row" data-go="2"><span class="n">03</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>خدمات الطاقة</b><small>خفض الهدر وفاتورة الكهرباء</small></span><span class="ar">←</span></a>
+   <a class="hc-row" data-go="3"><span class="n">04</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><span><b>الخدمات الهندسية</b><small>من التقييم إلى التسليم</small></span><span class="ar">←</span></a>
   </div>
  </div>
+ <a class="scroll-cue" href="#services" aria-label="انزل"></a>
 </section>
 
-<div class="trust">
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"><span>فحص المباني قبل الاستلام</span><span>إدارة وصيانة المرافق</span><span>خدمات الطاقة</span><span>الخدمات الهندسية</span><span>تقارير مصوّرة موثقة</span><span>جدة • الرياض • الدمام</span></div></div>
+
+<div class="stats">
  <div class="wrap">
-  <div><b>4</b><span>خدمات متكاملة للمباني</span></div>
-  <div><b>3</b><span>مدن نخدمها</span></div>
-  <div><b>72</b><span>ساعة لتقرير الفحص</span></div>
-  <div><b>FAL</b><span>رخصة فال العقارية</span></div>
+  <div class="stat rv"><b data-count="4">0</b><span>خدمات متكاملة للمباني</span></div>
+  <div class="stat rv d1"><b data-count="3">0</b><span>مدن رئيسية نخدمها</span></div>
+  <div class="stat rv d2"><b data-count="72">0</b><span>ساعة لتسليم تقرير الفحص</span></div>
+  <div class="stat rv d3"><b>FAL</b><span>رخصة الهيئة العامة للعقار</span></div>
  </div>
 </div>
 
 <section id="services">
  <div class="wrap">
-  <div class="sec-head">
-   <div class="k">خدماتنا</div>
-   <h2>أربع خدمات، جهة واحدة لمبناك</h2>
-   <p>لملاك الشقق والفلل، وملاك العمائر والمجمعات، والشركات والمطورين.</p>
-  </div>
-  <div class="grid4">
-   <a class="svc" href="#inspection">
-    <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><circle cx="17" cy="17" r="3"/><path d="M19.5 19.5L22 22"/></svg></div>
-    <h3>فحص المباني</h3><p>فحص الشقق والفلل قبل الاستلام بتقرير مصوّر خلال 72 ساعة.</p><span class="more">التفاصيل ←</span>
-   </a>
-   <a class="svc" href="#fm">
-    <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></div>
-    <h3>إدارة المرافق</h3><p>صيانة وقائية وتصحيحية وتشغيل يومي للعمائر والمجمعات والمباني التجارية.</p><span class="more">التفاصيل ←</span>
-   </a>
-   <a class="svc" href="#energy">
-    <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
-    <h3>خدمات الطاقة</h3><p>مراجعة الاستهلاك وتحديد الهدر وخطة عملية لخفض فاتورة الكهرباء.</p><span class="more">التفاصيل ←</span>
-   </a>
-   <a class="svc" href="#engineering">
-    <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M14 3l3 3"/></svg></div>
-    <h3>الخدمات الهندسية</h3><p>تقييم حالة المباني، وإدارة أعمال الصيانة والتجديد، ومتابعة المقاولين.</p><span class="more">التفاصيل ←</span>
-   </a>
-  </div>
- </div>
-</section>
-
-<section id="inspection" class="detail">
- <div class="wrap drow">
-  <div class="dtext">
-   <div class="k">01 • فحص المباني</div>
-   <h2>فحص الشقق والفلل قبل الاستلام</h2>
-   <p>نفحص عقارك الجاهز قبل توقيع محضر الاستلام، ونسلمك تقريراً مصوّراً يحدد كل ملاحظة بموقعها ودرجة خطورتها، لتطلب إصلاحها من المطور.</p>
-   <div class="cols">
-    <div><h4>ماذا يشمل</h4><ul><li>الكهرباء واللوحات والتأريض</li><li>السباكة والتسربات والرطوبة</li><li>العزل والأسطح والتشطيبات</li><li>النوافذ والأبواب والتكييف</li></ul></div>
-    <div><h4>لمن الخدمة</h4><ul><li>مشترو الشقق والفلل الجديدة</li><li>المستثمرون قبل الشراء</li><li>المطورون قبل التسليم</li></ul></div>
+  <div class="head rv"><div class="k">خدماتنا</div><h2>أربع خدمات، جهة واحدة لمبناك</h2><p>لملاك الشقق والفلل، وملاك العمائر والمجمعات، والشركات والمطورين.</p></div>
+  <div class="svc-wrap">
+   <div class="tabs rv" role="tablist">
+    <button class="tab on" data-t="0"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><circle cx="17" cy="17" r="3"/><path d="M19.5 19.5L22 22"/></svg></span><span><b>فحص المباني</b><small>قبل الاستلام</small></span><span class="num">01</span></button>
+    <button class="tab" data-t="1"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><span><b>إدارة المرافق</b><small>تشغيل وصيانة</small></span><span class="num">02</span></button>
+    <button class="tab" data-t="2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>خدمات الطاقة</b><small>خفض الاستهلاك</small></span><span class="num">03</span></button>
+    <button class="tab" data-t="3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M14 3l3 3"/></svg></span><span><b>الخدمات الهندسية</b><small>تقييم وتجديد</small></span><span class="num">04</span></button>
    </div>
-   <a class="btn btn-gold" href="#contact" data-svc="فحص شقة">احجز موعد الفحص</a>
-  </div>
-  <div class="dvis"><div class="big">72</div><div>ساعة لتسليم التقرير المصوّر</div></div>
- </div>
-</section>
-
-
-<section id="fm" class="detail alt">
- <div class="wrap drow">
-  <div class="dtext">
-   <div class="k">02 • إدارة المرافق</div>
-   <h2>إدارة وصيانة المرافق</h2>
-   <p>نتولى تشغيل مبناك وصيانته بعقد واضح، حتى تبقى الأنظمة تعمل والمستأجرون راضين وقيمة الأصل محفوظة.</p>
-   <div class="cols">
-    <div><h4>ماذا يشمل</h4><ul><li>صيانة وقائية بجدول دوري</li><li>صيانة تصحيحية واستجابة سريعة للأعطال</li><li>التكييف والكهرباء والسباكة والمصاعد عبر مقاولين مؤهلين</li><li>تقارير شهرية واضحة للمالك</li></ul></div>
-    <div><h4>لمن الخدمة</h4><ul><li>ملاك العمائر والمجمعات السكنية</li><li>المباني التجارية والمكاتب</li><li>المدارس والمنشآت الخاصة</li></ul></div>
+   <div class="panel rv d1">
+    <div class="pane on">
+     <span class="tag">01 • فحص المباني</span>
+     <h3>فحص الشقق والفلل قبل الاستلام</h3>
+     <p>نفحص عقارك الجاهز قبل توقيع محضر الاستلام، ونسلمك تقريراً مصوّراً يحدد كل ملاحظة بموقعها ودرجة خطورتها، لتطلب إصلاحها من المطور بثقة.</p>
+     <div class="feat"><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>الكهرباء واللوحات والتأريض</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>السباكة والتسربات والرطوبة</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>العزل والأسطح والتشطيبات</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>النوافذ والأبواب والتكييف</div></div>
+     <div class="for"><span>مشترو الشقق والفلل</span><span>المستثمرون قبل الشراء</span><span>المطورون قبل التسليم</span></div>
+     <a class="btn btn-gold" href="#contact" data-svc="فحص المباني">احجز موعد الفحص</a>
+    </div>
+    <div class="pane">
+     <span class="tag">02 • إدارة المرافق</span>
+     <h3>إدارة وصيانة المرافق</h3>
+     <p>نتولى تشغيل مبناك وصيانته بعقد واضح، حتى تبقى الأنظمة تعمل والمستأجرون راضين وقيمة الأصل محفوظة.</p>
+     <div class="feat"><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>صيانة وقائية بجدول دوري</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>صيانة تصحيحية واستجابة سريعة</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>التكييف والكهرباء والسباكة والمصاعد عبر مقاولين مؤهلين</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>تقارير شهرية واضحة للمالك</div></div>
+     <div class="for"><span>العمائر والمجمعات السكنية</span><span>المباني التجارية والمكاتب</span><span>المدارس والمنشآت الخاصة</span></div>
+     <a class="btn btn-gold" href="#contact" data-svc="إدارة المرافق">اطلب عرض سعر</a>
+    </div>
+    <div class="pane">
+     <span class="tag">03 • خدمات الطاقة</span>
+     <h3>خفض فاتورة الكهرباء لمبناك</h3>
+     <p>نراجع استهلاك المبنى ونحدد مصادر الهدر، ثم نضع خطة عملية بإجراءات قابلة للتنفيذ ونتابع نتائجها معك.</p>
+     <div class="feat"><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>مراجعة لتوفير الطاقة</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>تحليل الفواتير والأحمال</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>توصيات التكييف والإنارة والتشغيل</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>متابعة نتائج التوفير</div></div>
+     <div class="for"><span>المباني التجارية والمكاتب</span><span>العمائر ذات الفواتير العالية</span><span>المصانع والمستودعات</span></div>
+     <a class="btn btn-gold" href="#contact" data-svc="خدمات الطاقة">اطلب مراجعة لمبناك</a>
+    </div>
+    <div class="pane">
+     <span class="tag">04 • الخدمات الهندسية</span>
+     <h3>الخدمات الهندسية للمباني</h3>
+     <p>نساعد الملاك والشركات في تقييم مبانيهم وتنفيذ أعمال الصيانة والتجديد بإدارة واضحة من البداية إلى التسليم.</p>
+     <div class="feat"><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>تقييم حالة المباني القائمة</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>إعداد نطاق العمل للصيانة والتجديد</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>متابعة المقاولين والجودة والجدول الزمني</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>استلام الأعمال من المقاول</div></div>
+     <p class="note">الأعمال التي تتطلب ترخيصاً هندسياً تُنفّذ بالتعاون مع مكاتب هندسية مرخّصة.</p>
+     <div class="for"><span>ملاك المباني قبل التجديد</span><span>الشركات والمنشآت</span><span>المطورون العقاريون</span></div>
+     <a class="btn btn-gold" href="#contact" data-svc="الخدمات الهندسية">اطلب عرض سعر</a>
+    </div>
    </div>
-   <a class="btn btn-gold" href="#contact" data-svc="إدارة وصيانة مرافق">اطلب عرض سعر</a>
   </div>
-  <div class="dvis"><div class="big">12</div><div>تقريراً شهرياً في السنة لكل مبنى</div></div>
  </div>
 </section>
 
-<section id="energy" class="detail">
- <div class="wrap drow">
-  <div class="dtext">
-   <div class="k">03 • خدمات الطاقة</div>
-   <h2>خفض فاتورة الكهرباء لمبناك</h2>
-   <p>نراجع استهلاك المبنى ونحدد مصادر الهدر، ثم نضع خطة عملية بإجراءات قابلة للتنفيذ ونتابع نتائجها.</p>
-   <div class="cols">
-    <div><h4>ماذا يشمل</h4><ul><li>مراجعة لتوفير الطاقة</li><li>تحليل الفواتير والأحمال</li><li>توصيات التكييف والإنارة والتشغيل</li><li>متابعة نتائج التوفير</li></ul></div>
-    <div><h4>لمن الخدمة</h4><ul><li>المباني التجارية والمكاتب</li><li>العمائر والمجمعات ذات الفواتير العالية</li><li>المصانع والمستودعات</li></ul></div>
-   </div>
-   <a class="btn btn-gold" href="#contact" data-svc="خدمات الطاقة">اطلب مراجعة لمبناك</a>
-  </div>
-  <div class="dvis"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div>خطة عملية لخفض الاستهلاك</div></div>
- </div>
-</section>
-
-<section id="engineering" class="detail alt">
- <div class="wrap drow">
-  <div class="dtext">
-   <div class="k">04 • الخدمات الهندسية</div>
-   <h2>الخدمات الهندسية للمباني</h2>
-   <p>نساعد الملاك والشركات في تقييم مبانيهم وتنفيذ أعمال الصيانة والتجديد بإدارة واضحة من البداية إلى التسليم.</p>
-   <div class="cols">
-    <div><h4>ماذا يشمل</h4><ul><li>تقييم حالة المباني القائمة</li><li>إعداد نطاق العمل لأعمال الصيانة والتجديد</li><li>متابعة المقاولين والجودة والجدول الزمني</li><li>استلام الأعمال من المقاول</li></ul></div>
-    <div><h4>لمن الخدمة</h4><ul><li>ملاك المباني قبل الترميم أو التجديد</li><li>الشركات والمنشآت</li><li>المطورون العقاريون</li></ul></div>
-   </div>
-   <p class="small-note">الأعمال التي تتطلب ترخيصاً هندسياً تُنفّذ بالتعاون مع مكاتب هندسية مرخّصة.</p>
-   <a class="btn btn-gold" href="#contact" data-svc="الخدمات الهندسية">اطلب عرض سعر</a>
-  </div>
-  <div class="dvis"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg><div>من التقييم إلى التسليم</div></div>
- </div>
-</section>
-
-<section id="pricing" class="pricing">
+<section id="why" class="why">
  <div class="wrap">
-  <div class="sec-head">
-   <div class="k">الأسعار</div>
-   <h2>السعر حسب الطلب</h2>
-   <p>كل مبنى له احتياجه. تواصل معنا ونرسل لك عرض سعر واضح حسب نوع العقار والمساحة والخدمة المطلوبة.</p>
-   <div class="ctas" style="justify-content:center;display:flex;gap:14px;flex-wrap:wrap;margin-top:22px">
-    <a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>
-    <a class="btn btn-gold" style="background:#25d366;box-shadow:none" href="https://wa.me/966544154030" target="_blank" rel="noopener">تواصل واتساب</a>
-   </div>
+  <div class="head rv"><div class="k">لماذا أداء الأنظمة</div><h2>عمل منظّم يحفظ قيمة مبناك</h2><p>نتعامل مع كل مبنى كأصل استثماري، بمعايير واضحة وتوثيق كامل.</p></div>
+  <div class="grid">
+   <div class="wcard rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>تقارير مصوّرة موثقة</h3><p>كل ملاحظة بصورتها وموقعها ودرجة خطورتها، بتقرير واضح يسهل الرجوع إليه.</p></div>
+   <div class="wcard rv d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div><h3>التزام بالمواعيد</h3><p>جدول زمني محدد قبل البدء، وتقرير الفحص يصلك خلال 72 ساعة.</p></div>
+   <div class="wcard rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><h3>جهة واحدة مسؤولة</h3><p>من الفحص إلى التشغيل والصيانة والطاقة، فريق واحد يتابع مبناك.</p></div>
+   <div class="wcard rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></div><h3>قرارات مبنية على بيانات</h3><p>نقيس الاستهلاك والأعطال والأداء، ونبني التوصيات على أرقام حقيقية.</p></div>
+   <div class="wcard rv d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-4 4-4s3 1 3 3"/></svg></div><h3>مقاولون مؤهلون</h3><p>نختار المقاولين ونراقب جودة أعمالهم، وأنت تتعامل مع جهة واحدة.</p></div>
+   <div class="wcard rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>تواصل سريع</h3><p>نرد عليك عبر واتساب والجوال والبريد، من 9 صباحاً إلى 9 مساءً.</p></div>
   </div>
  </div>
 </section>
 
 <section id="how">
  <div class="wrap">
-  <div class="sec-head">
-   <div class="k">آلية العمل</div>
-   <h2>كيف نبدأ معك</h2>
-  </div>
-  <div class="steps">
-   <div class="step"><h4>تواصل معنا</h4><p>عبر النموذج أو واتساب، وأخبرنا عن المبنى والخدمة المطلوبة.</p></div>
-   <div class="step"><h4>زيارة ومعاينة</h4><p>نعاين الموقع ونفهم احتياجك على الطبيعة.</p></div>
-   <div class="step"><h4>عرض واضح</h4><p>نطاق عمل وسعر ومدة محددة قبل البدء.</p></div>
-   <div class="step"><h4>تنفيذ وتقارير</h4><p>ننفذ ونوثق كل خطوة بتقارير مصوّرة.</p></div>
+  <div class="head rv"><div class="k">آلية العمل</div><h2>أربع خطوات واضحة</h2><p>من أول تواصل إلى التسليم، تعرف بالضبط ماذا سيحدث ومتى.</p></div>
+  <div class="timeline" id="tl">
+   <div class="bar"><i></i></div>
+   <div class="st rv"><div class="dot">1</div><h4>تواصل معنا</h4><p>عبر النموذج أو واتساب، وأخبرنا عن المبنى والخدمة المطلوبة.</p></div>
+   <div class="st rv d1"><div class="dot">2</div><h4>زيارة ومعاينة</h4><p>نعاين الموقع ونفهم احتياجك على الطبيعة.</p></div>
+   <div class="st rv d2"><div class="dot">3</div><h4>عرض واضح</h4><p>نطاق عمل وسعر ومدة محددة قبل البدء.</p></div>
+   <div class="st rv d3"><div class="dot">4</div><h4>تنفيذ وتقارير</h4><p>ننفذ ونوثق كل خطوة بتقارير مصوّرة.</p></div>
   </div>
  </div>
 </section>
 
 <section id="creds" class="creds">
  <div class="wrap">
-  <div class="sec-head">
-   <div class="k">اعتماداتنا</div>
-   <h2>عمل موثّق ومسؤولية واضحة</h2>
-   <p>يقود العمل ويوقّع التقارير مدير المؤسسة بنفسه.</p>
-  </div>
-  <div class="grid3">
-   <div class="cred"><div class="badge">FAL</div><h3>رخصة فال</h3><p>مرخّص من الهيئة العامة للعقار لممارسة الأنشطة العقارية.</p></div>
-   <div class="cred"><div class="badge">FM</div><h3>شهادة إدارة المرافق</h3><p>شهادة اجتياز في إدارة المرافق من المعهد العقاري السعودي.</p></div>
-   <div class="cred"><div class="badge">CR</div><h3>سجل تجاري</h3><p>مؤسسة سعودية مسجلة، سجل تجاري رقم 7053277740.</p></div>
-  </div>
- </div>
-</section>
-
-<section id="cities">
- <div class="wrap">
-  <div class="sec-head">
-   <div class="k">نطاق الخدمة</div>
-   <h2>نخدمك في جدة والرياض والدمام</h2>
+  <div class="head rv"><div class="k">اعتماداتنا</div><h2>عمل موثّق ومسؤولية واضحة</h2><p>يقود العمل ويوقّع التقارير مدير المؤسسة بنفسه.</p></div>
+  <div class="cgrid">
+   <div class="cred rv"><div class="badge"><span>FAL</span></div><h3>رخصة فال</h3><p>مرخّص من الهيئة العامة للعقار لممارسة الأنشطة العقارية.</p></div>
+   <div class="cred rv d1"><div class="badge"><span>FM</span></div><h3>شهادة إدارة المرافق</h3><p>شهادة اجتياز في إدارة المرافق من المعهد العقاري السعودي.</p></div>
+   <div class="cred rv d2"><div class="badge"><span>CR</span></div><h3>سجل تجاري</h3><p>مؤسسة سعودية مسجلة، سجل تجاري رقم <span class="en">7053277740</span>.</p></div>
   </div>
   <div class="cities">
-   <div class="city"><h3>جدة</h3><p>المقر الرئيسي، ونغطي شمال جدة والشاطئ وأبحر والصفا والمروة والحمدانية.</p></div>
-   <div class="city"><h3>الرياض</h3><p>فحص الاستلام، وإدارة المرافق، وخدمات الطاقة للمشاريع السكنية والتجارية.</p></div>
-   <div class="city"><h3>الدمام</h3><p>خدمة المنطقة الشرقية: الدمام والخبر والظهران.</p></div>
+   <div class="city rv"><span class="pin"></span><svg class="sky" viewBox="0 0 300 120" preserveAspectRatio="none"><path fill="#ecd59a" d="M0 120V80h20V60h15v20h10V40h20v40h15V70h10V30l10-10 10 10v50h20V55h25v25h15V45h20v35h15V65h20v15h30V50h25v70z"/></svg><h3>جدة</h3><p>نغطي أحياء جدة الرئيسية للمشاريع السكنية والتجارية.</p></div>
+   <div class="city rv d1"><span class="pin"></span><svg class="sky" viewBox="0 0 300 120" preserveAspectRatio="none"><path fill="#ecd59a" d="M0 120V70h25V50h20v20h15V25h8l6-20 6 20h8v95h20V60h20v20h25V35h30v45h20V55h20v25h20V65h25v55z"/></svg><h3>الرياض</h3><p>فحص الاستلام، وإدارة المرافق، وخدمات الطاقة للمشاريع السكنية والتجارية.</p></div>
+   <div class="city rv d2"><span class="pin"></span><svg class="sky" viewBox="0 0 300 120" preserveAspectRatio="none"><path fill="#ecd59a" d="M0 120V85h30V60h20v25h20V45h25v35h15V55h20v25h25V40h20v40h20V60h25v20h25V70h35v50z"/></svg><h3>الدمام</h3><p>خدمة المنطقة الشرقية: الدمام والخبر والظهران.</p></div>
   </div>
  </div>
 </section>
 
-<section id="faq" style="background:#fff">
+<section id="faq">
  <div class="wrap">
-  <div class="sec-head"><div class="k">الأسئلة الشائعة</div><h2>إجابات سريعة</h2></div>
-  <div class="faq">
-   <details><summary>كم يستغرق الفحص؟</summary><p>فحص الشقة من ساعتين إلى ثلاث ساعات، والفيلا حسب المساحة. يصلك التقرير خلال 72 ساعة.</p></details>
-   <details><summary>هل التقرير مقبول عند المطور؟</summary><p>التقرير موقّع ومصوّر ويحدد كل ملاحظة بموقعها ودرجة خطورتها، ويُستخدم لطلب الإصلاح قبل الاستلام.</p></details>
-   <details><summary>متى أطلب الفحص؟</summary><p>قبل توقيع محضر الاستلام بأسبوع تقريباً، حتى يكون عندك وقت لمراجعة الملاحظات مع المطور.</p></details>
-   <details><summary>كم السعر؟</summary><p>السعر حسب الطلب ونوع العقار والمساحة. تواصل معنا ونرسل لك عرض سعر واضح.</p></details>
-   <details><summary>هل تخدمون خارج جدة؟</summary><p>نعم، نخدم جدة والرياض والدمام. تواصل معنا لتأكيد الموعد في مدينتك.</p></details>
+  <div class="head rv"><div class="k">الأسئلة الشائعة</div><h2>إجابات سريعة</h2></div>
+  <div class="faq rv">
+   <div class="q"><button>كم يستغرق الفحص؟<i></i></button><div class="a"><p>فحص الشقة من ساعتين إلى ثلاث ساعات، والفيلا حسب المساحة. يصلك التقرير خلال 72 ساعة.</p></div></div>
+   <div class="q"><button>هل التقرير مقبول عند المطور؟<i></i></button><div class="a"><p>التقرير موقّع ومصوّر ويحدد كل ملاحظة بموقعها ودرجة خطورتها، ويُستخدم لطلب الإصلاح قبل الاستلام.</p></div></div>
+   <div class="q"><button>متى أطلب الفحص؟<i></i></button><div class="a"><p>قبل توقيع محضر الاستلام بأسبوع تقريباً، حتى يكون عندك وقت لمراجعة الملاحظات مع المطور.</p></div></div>
+   <div class="q"><button>ماذا تشمل إدارة المرافق؟<i></i></button><div class="a"><p>الصيانة الوقائية والتصحيحية، وتشغيل الأنظمة، ومتابعة المقاولين، وتقارير شهرية للمالك، حسب نطاق العقد.</p></div></div>
+   <div class="q"><button>كم السعر؟<i></i></button><div class="a"><p>السعر حسب الطلب ونوع العقار والمساحة والخدمة. تواصل معنا ونرسل لك عرض سعر واضح.</p></div></div>
+   <div class="q"><button>هل تخدمون خارج جدة؟<i></i></button><div class="a"><p>نعم، نخدم جدة والرياض والدمام. تواصل معنا لتأكيد الموعد في مدينتك.</p></div></div>
   </div>
  </div>
 </section>
 
 <section id="contact" class="contact">
  <div class="wrap">
-  <div class="sec-head"><div class="k">تواصل معنا</div><h2>احجز فحصك أو اطلب عرض سعر لمبناك</h2></div>
-  <div class="box">
-   <div class="info">
-    <img src="logo-white.webp" alt="" style="height:54px;margin-bottom:20px">
+  <div class="head rv"><div class="k">تواصل معنا</div><h2>احجز فحصك أو اطلب عرض سعر لمبناك</h2><p>املأ النموذج ويصلنا طلبك مباشرة على واتساب.</p></div>
+  <div class="cbox rv">
+   <div class="cinfo">
+    <img src="logo-white.webp" alt="" style="height:56px">
     <h3>نرد عليك بسرعة</h3>
     <p>أوقات العمل من 9 صباحاً إلى 9 مساءً.</p>
-    <a class="row" href="https://wa.me/966544154030" target="_blank" rel="noopener"><span>واتساب</span><b class="en">+966 54 415 4030</b></a>
-    <a class="row" href="tel:+966544154030"><span>جوال</span><b class="en">054 415 4030</b></a>
-    <a class="row" href="mailto:abdulkarim@ada-alanzimah.com"><span>البريد</span><b class="en">abdulkarim@ada-alanzimah.com</b></a>
-    <a class="row" href="#cities"><span>المدن</span><b>جدة • الرياض • الدمام</b></a>
+    <a class="crow" href="https://wa.me/966544154030" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><small>واتساب</small><b class="en">+966 54 415 4030</b></span></a>
+    <a class="crow" href="tel:+966544154030"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>جوال</small><b class="en">054 415 4030</b></span></a>
+    <a class="crow" href="mailto:abdulkarim@ada-alanzimah.com"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>البريد</small><b class="en">abdulkarim@ada-alanzimah.com</b></span></a>
+    <a class="crow" href="#creds"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>المدن</small><b>جدة • الرياض • الدمام</b></span></a>
    </div>
    <form id="bookForm">
-    <div><label for="f-name">الاسم</label><input id="f-name" required></div>
-    <div><label for="f-phone">رقم الجوال</label><input id="f-phone" type="tel" required placeholder="05xxxxxxxx"></div>
-    <div><label for="f-svc">الخدمة</label><select id="f-svc"><option>فحص شقة</option><option>فحص فيلا</option><option>إدارة وصيانة مرافق</option><option>خدمات الطاقة</option><option>الخدمات الهندسية</option></select></div>
-    <div><label for="f-city">المدينة</label><select id="f-city"><option>جدة</option><option>الرياض</option><option>الدمام</option></select></div>
-    <div><label for="f-area">الحي</label><input id="f-area"></div>
-    <div><label for="f-date">التاريخ المفضل</label><input id="f-date" type="date"></div>
-    <div class="full"><label for="f-msg">تفاصيل إضافية (نوع المبنى، المساحة، الموعد…)</label><textarea id="f-msg"></textarea></div>
-    <button class="btn btn-gold full" type="submit">إرسال الطلب عبر واتساب</button>
-    <a class="full form-note" id="mailLink" href="#">أو أرسل الطلب بالبريد الإلكتروني</a>
+    <div class="full"><span class="lbl">الخدمة المطلوبة</span>
+     <div class="svc-pick" id="svcPick">
+      <label><input type="radio" name="svc" value="فحص المباني" checked><span>فحص المباني</span></label>
+      <label><input type="radio" name="svc" value="إدارة المرافق"><span>إدارة المرافق</span></label>
+      <label><input type="radio" name="svc" value="خدمات الطاقة"><span>خدمات الطاقة</span></label>
+      <label><input type="radio" name="svc" value="الخدمات الهندسية"><span>الخدمات الهندسية</span></label>
+     </div>
+    </div>
+    <div class="fld"><input id="f-name" required placeholder=" "><label for="f-name">الاسم</label></div>
+    <div class="fld"><input id="f-phone" type="tel" required placeholder=" " inputmode="tel"><label for="f-phone">رقم الجوال</label></div>
+    <div class="fld"><select id="f-city"><option>جدة</option><option>الرياض</option><option>الدمام</option></select><label for="f-city">المدينة</label></div>
+    <div class="fld"><input id="f-area" placeholder=" "><label for="f-area">الحي</label></div>
+    <div class="fld full"><textarea id="f-msg" placeholder=" "></textarea><label for="f-msg">تفاصيل إضافية (نوع المبنى، المساحة، الموعد المفضل…)</label></div>
+    <button class="btn btn-gold full" type="submit">إرسال الطلب عبر واتساب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <p class="full form-note">تفضّل البريد؟ <a href="#" id="mailLink">أرسل الطلب بالبريد الإلكتروني</a></p>
    </form>
   </div>
  </div>
@@ -377,23 +435,71 @@ footer img{height:40px}
 
 <footer>
  <div class="wrap">
-  <img src="logo-white.webp" alt="أداء الأنظمة">
-  <div>مؤسسة أداء الأنظمة لإدارة المرافق • سجل تجاري 7053277740</div>
-  <div>© <span id="yr"></span> جميع الحقوق محفوظة</div>
+  <div class="fgrid">
+   <div><img src="logo-white.webp" alt="أداء الأنظمة"><p>مؤسسة أداء الأنظمة لإدارة المرافق. حلول متكاملة للمباني في جدة والرياض والدمام.</p></div>
+   <div><h5>خدماتنا</h5><ul><li><a href="#services" data-go="0">فحص المباني</a></li><li><a href="#services" data-go="1">إدارة المرافق</a></li><li><a href="#services" data-go="2">خدمات الطاقة</a></li><li><a href="#services" data-go="3">الخدمات الهندسية</a></li></ul></div>
+   <div><h5>تواصل</h5><ul><li><a class="en" href="https://wa.me/966544154030" target="_blank" rel="noopener">+966 54 415 4030</a></li><li><a class="en" href="mailto:abdulkarim@ada-alanzimah.com">abdulkarim@ada-alanzimah.com</a></li><li>سجل تجاري <span class="en">7053277740</span></li></ul></div>
+  </div>
+  <div class="fbot"><span>© <span id="yr"></span> أداء الأنظمة. جميع الحقوق محفوظة.</span><span>رخصة فال • شهادة إدارة المرافق</span></div>
  </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/966544154030?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D8%AD%D8%B5" target="_blank" rel="noopener" aria-label="واتساب">
+<button class="totop" id="totop" aria-label="للأعلى"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a class="wa" href="https://wa.me/966544154030" target="_blank" rel="noopener" aria-label="واتساب"><span class="tip">تواصل معنا الآن</span>
  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-svc').value=a.dataset.svc;});});
-function msg(){var g=function(i){return document.getElementById(i).value.trim();};
- return 'طلب جديد من الموقع\nالاسم: '+g('f-name')+'\nالجوال: '+g('f-phone')+'\nالخدمة: '+g('f-svc')+'\nالمدينة: '+g('f-city')+'\nالحي: '+g('f-area')+'\nالتاريخ المفضل: '+g('f-date')+'\nتفاصيل: '+g('f-msg');}
-document.getElementById('bookForm').addEventListener('submit',function(e){e.preventDefault();window.open('https://wa.me/966544154030?text='+encodeURIComponent(msg()),'_blank');});
-document.getElementById('mailLink').addEventListener('click',function(e){e.preventDefault();location.href='mailto:abdulkarim@ada-alanzimah.com?subject='+encodeURIComponent('طلب فحص من الموقع')+'&body='+encodeURIComponent(msg());});
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+$('#yr').textContent=new Date().getFullYear();
+var hdr=$('#hdr'),prog=$('#prog'),top=$('#totop');
+function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hdr.classList.toggle('solid',y>40);prog.style.width=(h>0?y/h*100:0)+'%';top.classList.toggle('show',y>700);
+ var cur='';$$('main section[id]').forEach(function(s){if(s.getBoundingClientRect().top<140)cur=s.id});$$('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+$('#burger').onclick=function(){document.body.classList.toggle('menu-open')};
+$$('#nav a').forEach(function(a){a.onclick=function(){document.body.classList.remove('menu-open')}});
+// marquee duplicate
+var mq=$('#mq');mq.innerHTML+=mq.innerHTML;
+// rotating word
+var words=['فحصاً','تشغيلاً','صيانةً','توفيراً'],wi=0,rot=$('#rot');
+setInterval(function(){rot.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},350)},2600);
+// reveal + counters + timeline
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t);
+ var c=t.querySelector('[data-count]');if(c){var n=+c.dataset.count,s=null;(function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now())}})},{threshold:.15});
+$$('.rv,#tl').forEach(function(el){io.observe(el)});
+// tabs
+var tabs=$$('.tab'),panes=$$('.pane');
+function show(i){tabs.forEach(function(t,j){t.classList.toggle('on',i===j)});panes.forEach(function(p,j){p.classList.toggle('on',i===j)})}
+tabs.forEach(function(t,i){t.onclick=function(){show(i);if(innerWidth<980)$('.panel').scrollIntoView({behavior:'smooth',block:'start'})}});
+$$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(+a.dataset.go);$('#services').scrollIntoView({behavior:'smooth'})})});
+// preselect service in form
+$$('[data-svc]').forEach(function(a){a.addEventListener('click',function(){var r=$('#svcPick input[value="'+a.dataset.svc+'"]');if(r)r.checked=true})});
+// faq
+$$('.q').forEach(function(q){var b=q.querySelector('button'),a=q.querySelector('.a');b.onclick=function(){var o=q.classList.toggle('open');a.style.maxHeight=o?a.scrollHeight+'px':0}});
+// spotlight cards
+$$('.wcard').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')})});
+// tilt
+var tl=$('#tilt');if(matchMedia('(hover:hover)').matches){tl.addEventListener('mousemove',function(e){var r=tl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)'});tl.addEventListener('mouseleave',function(){tl.style.transform=''})}
+// form
+function val(i){return $('#'+i).value.trim()}
+function msg(){return 'طلب جديد من الموقع\nالخدمة: '+$('#svcPick input:checked').value+'\nالاسم: '+val('f-name')+'\nالجوال: '+val('f-phone')+'\nالمدينة: '+val('f-city')+'\nالحي: '+val('f-area')+'\nتفاصيل: '+val('f-msg')}
+$('#bookForm').addEventListener('submit',function(e){e.preventDefault();open('https://wa.me/966544154030?text='+encodeURIComponent(msg()),'_blank')});
+$('#mailLink').addEventListener('click',function(e){e.preventDefault();location.href='mailto:abdulkarim@ada-alanzimah.com?subject='+encodeURIComponent('طلب من موقع أداء الأنظمة')+'&body='+encodeURIComponent(msg())});
+// hero particles network
+var cv=$('#mesh'),cx=cv.getContext('2d'),pts=[],W,H,DPR=Math.min(devicePixelRatio||1,2),mouse={x:-999,y:-999};
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);var n=Math.min(70,Math.floor(W*H/18000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+size();addEventListener('resize',size);
+cv.parentNode.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+ for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<16000){cx.strokeStyle='rgba(236,213,154,'+(.14*(1-d/16000))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+ var mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<26000){cx.strokeStyle='rgba(201,162,74,'+(.35*(1-md/26000))+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+ cx.fillStyle='rgba(236,213,154,.55)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.3);cx.fill()}
+ if(!reduce)requestAnimationFrame(draw)}
+draw();
+})();
 </script>
 </body>
 </html>
