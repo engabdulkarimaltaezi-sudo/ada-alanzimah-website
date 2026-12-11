@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أداء الأنظمة | فحص المباني وإدارة المرافق وخدمات الطاقة والخدمات الهندسية</title>
+<meta name="description" content="مؤسسة أداء الأنظمة: فحص الشقق والفلل قبل الاستلام حسب الطلب، إدارة وصيانة المرافق، وخدمات الطاقة، والخدمات الهندسية. نخدم جدة والرياض والدمام.">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2c6b6b;--teal-d:#1d4a4a;--teal-dd:#123333;--gold:#c9a24a;--gold-l:#e8cf8f;--ink:#1c2626;--muted:#5b6b6b;--bg:#f7f5f0;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:17px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(18,51,51,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,74,.25)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+header img{height:44px}
+nav a{color:#e6efef;margin:0 12px;font-weight:500;font-size:15px}
+nav a:hover{color:var(--gold-l)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:40px;font-weight:700;font-size:16px;transition:.2s;cursor:pointer;border:0;font-family:inherit}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#b38a33);color:#fff;box-shadow:0 8px 24px rgba(201,162,74,.35)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-line{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.hero{position:relative;color:#fff;padding:110px 0 120px;overflow:hidden;
+ background:radial-gradient(ellipse at 15% 20%,rgba(201,162,74,.22),transparent 55%),linear-gradient(160deg,var(--teal-dd) 0%,var(--teal-d) 45%,var(--teal) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 28px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;color:var(--gold-l);border:1px solid rgba(232,207,143,.45);padding:4px 16px;border-radius:30px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.25;font-weight:800;margin-bottom:18px}
+.hero h1 span{color:var(--gold-l)}
+.hero p.lead{font-size:20px;color:#d7e6e6;max-width:600px;margin-bottom:32px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.price-card{background:rgba(255,255,255,.07);border:1px solid rgba(232,207,143,.35);border-radius:22px;padding:30px;backdrop-filter:blur(4px)}
+.price-card h3{color:var(--gold-l);font-size:18px;margin-bottom:14px}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.price-row:last-of-type{border:0}
+.price-row b{font-size:34px;color:#fff}.price-row small{color:var(--gold-l);font-size:15px;margin-right:4px}
+.price-card .note{font-size:13px;color:#b9cfcf;margin-top:8px}
+.trust{background:#fff;border-bottom:1px solid #e7e2d6}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.trust div{padding:26px 10px}
+.trust b{display:block;font-size:30px;color:var(--teal);font-weight:800}
+.trust span{color:var(--muted);font-size:15px}
+section{padding:90px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.sec-head .k{color:var(--gold);font-weight:700;letter-spacing:.5px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);color:var(--teal-dd);line-height:1.35;margin:6px 0 12px}
+.sec-head p{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:var(--card);border-radius:20px;padding:34px 28px;border:1px solid #ebe6da;position:relative;transition:.25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,51,51,.09)}
+.svc .ic{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:grid;place-items:center;margin-bottom:18px}
+.svc .ic svg{width:28px;height:28px;stroke:var(--gold-l);fill:none;stroke-width:1.8}
+.svc h3{font-size:22px;color:var(--teal-dd);margin-bottom:8px}
+.svc p{color:var(--muted);font-size:16px;margin-bottom:14px}
+.svc ul{list-style:none}.svc li{padding:3px 22px 3px 0;position:relative;font-size:15px}
+.svc li:before{content:"";position:absolute;right:0;top:13px;width:10px;height:2px;background:var(--gold)}
+.svc .tag{position:absolute;top:22px;left:22px;background:#f6edd6;color:#8a6a22;font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px}
+.pricing{background:linear-gradient(180deg,#fff, var(--bg))}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:900px;margin:0 auto}
+.plan{background:#fff;border-radius:24px;padding:38px 32px;border:1px solid #e6e0d1;text-align:center}
+.plan.feat{background:linear-gradient(160deg,var(--teal-dd),var(--teal));color:#fff;border-color:var(--gold)}
+.plan h3{font-size:22px}.plan .amt{font-size:54px;font-weight:800;color:var(--teal);margin:8px 0 0}
+.plan.feat .amt{color:var(--gold-l)}
+.plan .sub{font-size:14px;opacity:.75;margin-bottom:20px}
+.plan ul{list-style:none;text-align:right;margin:0 auto 26px;max-width:300px}
+.plan li{padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:15px}
+.plan.feat li{border-color:rgba(255,255,255,.12)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+a.svc{display:block}.svc .more{color:var(--gold);font-weight:700;font-size:15px}
+.pill-row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:18px;font-weight:500}
+.pill-row:last-child{border:0}.pill-row b{color:var(--gold-l);font-size:22px}.pill-row:hover span{color:var(--gold-l)}
+.detail{background:#fff}.detail.alt{background:var(--bg)}
+.drow{display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:center}
+.dtext .k{color:var(--gold);font-weight:700}.dtext h2{font-size:clamp(26px,3.2vw,36px);color:var(--teal-dd);margin:4px 0 10px;line-height:1.35}
+.dtext>p{color:var(--muted);margin-bottom:20px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.cols h4{color:var(--teal);margin-bottom:6px}.cols ul{list-style:none}.cols li{padding:3px 20px 3px 0;position:relative;font-size:15.5px}
+.cols li:before{content:"";position:absolute;right:0;top:14px;width:10px;height:2px;background:var(--gold)}
+.small-note{font-size:13.5px;color:var(--muted);margin:-8px 0 18px}
+.dvis{aspect-ratio:1;border-radius:28px;background:radial-gradient(circle at 30% 20%,rgba(201,162,74,.3),transparent 60%),linear-gradient(150deg,var(--teal),var(--teal-dd));color:#d7e6e6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:6px}
+.dvis .big{font-size:84px;font-weight:800;color:var(--gold-l);line-height:1}
+.dvis svg{width:84px;height:84px;stroke:var(--gold-l);fill:none;stroke-width:1.4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:18px;padding:28px 22px;border-top:4px solid var(--gold);counter-increment:s}
+.step:before{content:counter(s);display:block;font-size:38px;font-weight:800;color:var(--teal);line-height:1}
+.step h4{font-size:19px;margin:10px 0 4px;color:var(--teal-dd)}.step p{color:var(--muted);font-size:15px}
+.creds{background:var(--teal-dd);color:#fff}
+.creds .sec-head h2{color:#fff}.creds .sec-head p{color:#b9cfcf}
+.cred{background:rgba(255,255,255,.06);border:1px solid rgba(232,207,143,.3);border-radius:20px;padding:30px;text-align:center}
+.cred .badge{width:70px;height:70px;border-radius:50%;margin:0 auto 14px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold-l);font-weight:800;font-size:20px}
+.cred h3{font-size:20px;margin-bottom:6px}.cred p{color:#b9cfcf;font-size:15px}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.city{border-radius:20px;padding:40px 26px;color:#fff;text-align:center;background:linear-gradient(150deg,var(--teal),var(--teal-dd));position:relative;overflow:hidden}
+.city:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid rgba(232,207,143,.35);left:-50px;bottom:-60px}
+.city h3{font-size:30px;color:var(--gold-l)}.city p{color:#d4e3e3;font-size:15px}
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border-radius:14px;margin-bottom:12px;border:1px solid #e9e3d5;padding:18px 22px}
+.faq summary{font-weight:700;cursor:pointer;color:var(--teal-dd);list-style:none}
+.faq summary:after{content:"+";float:left;color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin-top:8px}
+.contact .box{display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border-radius:26px;overflow:hidden;border:1px solid #e6e0d1}
+.contact .info{background:linear-gradient(160deg,var(--teal-dd),var(--teal));color:#fff;padding:44px 36px}
+.contact .info h3{font-size:26px;margin-bottom:10px}
+.contact .info p{color:#cfe0e0;margin-bottom:24px}
+.contact .info a.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:500}
+.contact .info a.row span{color:var(--gold-l);font-size:14px;min-width:64px}
+form{padding:40px 36px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d9d3c4;border-radius:12px;font-family:inherit;font-size:16px;background:#fbfaf7}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+textarea{min-height:96px;resize:vertical}
+form .btn{justify-content:center}
+.form-note{font-size:13px;color:var(--muted)}
+footer{background:#0e2828;color:#9fb8b8;padding:40px 0 24px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:40px}
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.wa-float svg{width:34px;height:34px;fill:#fff}
+.en{direction:ltr;unicode-bidi:embed}
+@media(max-width:900px){
+ nav{display:none}
+ .hero .wrap,.contact .box{grid-template-columns:1fr}
+ .grid3,.cities,.drow,.cols{grid-template-columns:1fr}
+ .grid4{grid-template-columns:1fr 1fr}
+ .dvis{display:none}
+ .plans{grid-template-columns:1fr}
+ .steps,.trust .wrap{grid-template-columns:1fr 1fr}
+ form{grid-template-columns:1fr}
+ section{padding:64px 0}.hero{padding:70px 0 80px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a href="#top"><img src="logo-white.webp" alt="أداء الأنظمة"></a>
+  <nav>
+   <a href="#services">خدماتنا</a><a href="#inspection">فحص المباني</a><a href="#fm">إدارة المرافق</a><a href="#energy">الطاقة</a><a href="#engineering">الخدمات الهندسية</a><a href="#creds">اعتماداتنا</a><a href="#contact">تواصل معنا</a>
+  </nav>
+  <a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">جدة • الرياض • الدمام</span>
+   <h1>شريكك في <span>أداء</span> مبناك<br>من الاستلام للتشغيل</h1>
+   <p class="lead">مؤسسة أداء الأنظمة تقدم حلولاً متكاملة للمباني: فحص المباني قبل الاستلام، وإدارة وصيانة المرافق، وخدمات الطاقة، والخدمات الهندسية. فريق واحد يتابع مبناك بمعايير واضحة وتقارير موثقة.</p>
+   <div class="ctas">
+    <a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>
+    <a class="btn btn-line" href="https://wa.me/966544154030" target="_blank" rel="noopener">تواصل واتساب</a>
+   </div>
+  </div>
+  <div class="price-card pillars-card">
+   <h3>خدماتنا الأربع</h3>
+   <a class="pill-row" href="#inspection"><b>01</b><span>فحص المباني قبل الاستلام</span></a>
+   <a class="pill-row" href="#fm"><b>02</b><span>إدارة وصيانة المرافق</span></a>
+   <a class="pill-row" href="#energy"><b>03</b><span>خدمات الطاقة</span></a>
+   <a class="pill-row" href="#engineering"><b>04</b><span>الخدمات الهندسية</span></a>
+  </div>
+ </div>
+</section>
+
+<div class="trust">
+ <div class="wrap">
+  <div><b>4</b><span>خدمات متكاملة للمباني</span></div>
+  <div><b>3</b><span>مدن نخدمها</span></div>
+  <div><b>72</b><span>ساعة لتقرير الفحص</span></div>
+  <div><b>FAL</b><span>رخصة فال العقارية</span></div>
+ </div>
+</div>
+
+<section id="services">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="k">خدماتنا</div>
+   <h2>أربع خدمات، جهة واحدة لمبناك</h2>
+   <p>لملاك الشقق والفلل، وملاك العمائر والمجمعات، والشركات والمطورين.</p>
+  </div>
+  <div class="grid4">
+   <a class="svc" href="#inspection">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><circle cx="17" cy="17" r="3"/><path d="M19.5 19.5L22 22"/></svg></div>
+    <h3>فحص المباني</h3><p>فحص الشقق والفلل قبل الاستلام بتقرير مصوّر خلال 72 ساعة.</p><span class="more">التفاصيل ←</span>
+   </a>
+   <a class="svc" href="#fm">
+    <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></div>
+    <h3>إدارة المرافق</h3><p>صيانة وقائية وتصحيحية وتشغيل يومي للعمائر والمجمعات والمباني التجارية.</p><span class="more">التفاصيل ←</span>
+   </a>
+   <a class="svc" href="#energy">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+    <h3>خدمات الطاقة</h3><p>مراجعة الاستهلاك وتحديد الهدر وخطة عملية لخفض فاتورة الكهرباء.</p><span class="more">التفاصيل ←</span>
+   </a>
+   <a class="svc" href="#engineering">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M14 3l3 3"/></svg></div>
+    <h3>الخدمات الهندسية</h3><p>تقييم حالة المباني، وإدارة أعمال الصيانة والتجديد، ومتابعة المقاولين.</p><span class="more">التفاصيل ←</span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section id="inspection" class="detail">
+ <div class="wrap drow">
+  <div class="dtext">
+   <div class="k">01 • فحص المباني</div>
+   <h2>فحص الشقق والفلل قبل الاستلام</h2>
+   <p>نفحص عقارك الجاهز قبل توقيع محضر الاستلام، ونسلمك تقريراً مصوّراً يحدد كل ملاحظة بموقعها ودرجة خطورتها، لتطلب إصلاحها من المطور.</p>
+   <div class="cols">
+    <div><h4>ماذا يشمل</h4><ul><li>الكهرباء واللوحات والتأريض</li><li>السباكة والتسربات والرطوبة</li><li>العزل والأسطح والتشطيبات</li><li>النوافذ والأبواب والتكييف</li></ul></div>
+    <div><h4>لمن الخدمة</h4><ul><li>مشترو الشقق والفلل الجديدة</li><li>المستثمرون قبل الشراء</li><li>المطورون قبل التسليم</li></ul></div>
+   </div>
+   <a class="btn btn-gold" href="#contact" data-svc="فحص شقة">احجز موعد الفحص</a>
+  </div>
+  <div class="dvis"><div class="big">72</div><div>ساعة لتسليم التقرير المصوّر</div></div>
+ </div>
+</section>
+
+
+<section id="fm" class="detail alt">
+ <div class="wrap drow">
+  <div class="dtext">
+   <div class="k">02 • إدارة المرافق</div>
+   <h2>إدارة وصيانة المرافق</h2>
+   <p>نتولى تشغيل مبناك وصيانته بعقد واضح، حتى تبقى الأنظمة تعمل والمستأجرون راضين وقيمة الأصل محفوظة.</p>
+   <div class="cols">
+    <div><h4>ماذا يشمل</h4><ul><li>صيانة وقائية بجدول دوري</li><li>صيانة تصحيحية واستجابة سريعة للأعطال</li><li>التكييف والكهرباء والسباكة والمصاعد عبر مقاولين مؤهلين</li><li>تقارير شهرية واضحة للمالك</li></ul></div>
+    <div><h4>لمن الخدمة</h4><ul><li>ملاك العمائر والمجمعات السكنية</li><li>المباني التجارية والمكاتب</li><li>المدارس والمنشآت الخاصة</li></ul></div>
+   </div>
+   <a class="btn btn-gold" href="#contact" data-svc="إدارة وصيانة مرافق">اطلب عرض سعر</a>
+  </div>
+  <div class="dvis"><div class="big">12</div><div>تقريراً شهرياً في السنة لكل مبنى</div></div>
+ </div>
+</section>
+
+<section id="energy" class="detail">
+ <div class="wrap drow">
+  <div class="dtext">
+   <div class="k">03 • خدمات الطاقة</div>
+   <h2>خفض فاتورة الكهرباء لمبناك</h2>
+   <p>نراجع استهلاك المبنى ونحدد مصادر الهدر، ثم نضع خطة عملية بإجراءات قابلة للتنفيذ ونتابع نتائجها.</p>
+   <div class="cols">
+    <div><h4>ماذا يشمل</h4><ul><li>مراجعة لتوفير الطاقة</li><li>تحليل الفواتير والأحمال</li><li>توصيات التكييف والإنارة والتشغيل</li><li>متابعة نتائج التوفير</li></ul></div>
+    <div><h4>لمن الخدمة</h4><ul><li>المباني التجارية والمكاتب</li><li>العمائر والمجمعات ذات الفواتير العالية</li><li>المصانع والمستودعات</li></ul></div>
+   </div>
+   <a class="btn btn-gold" href="#contact" data-svc="خدمات الطاقة">اطلب مراجعة لمبناك</a>
+  </div>
+  <div class="dvis"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div>خطة عملية لخفض الاستهلاك</div></div>
+ </div>
+</section>
+
+<section id="engineering" class="detail alt">
+ <div class="wrap drow">
+  <div class="dtext">
+   <div class="k">04 • الخدمات الهندسية</div>
+   <h2>الخدمات الهندسية للمباني</h2>
+   <p>نساعد الملاك والشركات في تقييم مبانيهم وتنفيذ أعمال الصيانة والتجديد بإدارة واضحة من البداية إلى التسليم.</p>
+   <div class="cols">
+    <div><h4>ماذا يشمل</h4><ul><li>تقييم حالة المباني القائمة</li><li>إعداد نطاق العمل لأعمال الصيانة والتجديد</li><li>متابعة المقاولين والجودة والجدول الزمني</li><li>استلام الأعمال من المقاول</li></ul></div>
+    <div><h4>لمن الخدمة</h4><ul><li>ملاك المباني قبل الترميم أو التجديد</li><li>الشركات والمنشآت</li><li>المطورون العقاريون</li></ul></div>
+   </div>
+   <p class="small-note">الأعمال التي تتطلب ترخيصاً هندسياً تُنفّذ بالتعاون مع مكاتب هندسية مرخّصة.</p>
+   <a class="btn btn-gold" href="#contact" data-svc="الخدمات الهندسية">اطلب عرض سعر</a>
+  </div>
+  <div class="dvis"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg><div>من التقييم إلى التسليم</div></div>
+ </div>
+</section>
+
+<section id="pricing" class="pricing">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="k">الأسعار</div>
+   <h2>السعر حسب الطلب</h2>
+   <p>كل مبنى له احتياجه. تواصل معنا ونرسل لك عرض سعر واضح حسب نوع العقار والمساحة والخدمة المطلوبة.</p>
+   <div class="ctas" style="justify-content:center;display:flex;gap:14px;flex-wrap:wrap;margin-top:22px">
+    <a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>
+    <a class="btn btn-gold" style="background:#25d366;box-shadow:none" href="https://wa.me/966544154030" target="_blank" rel="noopener">تواصل واتساب</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="how">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="k">آلية العمل</div>
+   <h2>كيف نبدأ معك</h2>
+  </div>
+  <div class="steps">
+   <div class="step"><h4>تواصل معنا</h4><p>عبر النموذج أو واتساب، وأخبرنا عن المبنى والخدمة المطلوبة.</p></div>
+   <div class="step"><h4>زيارة ومعاينة</h4><p>نعاين الموقع ونفهم احتياجك على الطبيعة.</p></div>
+   <div class="step"><h4>عرض واضح</h4><p>نطاق عمل وسعر ومدة محددة قبل البدء.</p></div>
+   <div class="step"><h4>تنفيذ وتقارير</h4><p>ننفذ ونوثق كل خطوة بتقارير مصوّرة.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="creds" class="creds">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="k">اعتماداتنا</div>
+   <h2>عمل موثّق ومسؤولية واضحة</h2>
+   <p>يقود العمل ويوقّع التقارير مدير المؤسسة بنفسه.</p>
+  </div>
+  <div class="grid3">
+   <div class="cred"><div class="badge">FAL</div><h3>رخصة فال</h3><p>مرخّص من الهيئة العامة للعقار لممارسة الأنشطة العقارية.</p></div>
+   <div class="cred"><div class="badge">FM</div><h3>شهادة إدارة المرافق</h3><p>شهادة اجتياز في إدارة المرافق من المعهد العقاري السعودي.</p></div>
+   <div class="cred"><div class="badge">CR</div><h3>سجل تجاري</h3><p>مؤسسة سعودية مسجلة، سجل تجاري رقم 7053277740.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="cities">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="k">نطاق الخدمة</div>
+   <h2>نخدمك في جدة والرياض والدمام</h2>
+  </div>
+  <div class="cities">
+   <div class="city"><h3>جدة</h3><p>المقر الرئيسي، ونغطي شمال جدة والشاطئ وأبحر والصفا والمروة والحمدانية.</p></div>
+   <div class="city"><h3>الرياض</h3><p>فحص الاستلام، وإدارة المرافق، وخدمات الطاقة للمشاريع السكنية والتجارية.</p></div>
+   <div class="city"><h3>الدمام</h3><p>خدمة المنطقة الشرقية: الدمام والخبر والظهران.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" style="background:#fff">
+ <div class="wrap">
+  <div class="sec-head"><div class="k">الأسئلة الشائعة</div><h2>إجابات سريعة</h2></div>
+  <div class="faq">
+   <details><summary>كم يستغرق الفحص؟</summary><p>فحص الشقة من ساعتين إلى ثلاث ساعات، والفيلا حسب المساحة. يصلك التقرير خلال 72 ساعة.</p></details>
+   <details><summary>هل التقرير مقبول عند المطور؟</summary><p>التقرير موقّع ومصوّر ويحدد كل ملاحظة بموقعها ودرجة خطورتها، ويُستخدم لطلب الإصلاح قبل الاستلام.</p></details>
+   <details><summary>متى أطلب الفحص؟</summary><p>قبل توقيع محضر الاستلام بأسبوع تقريباً، حتى يكون عندك وقت لمراجعة الملاحظات مع المطور.</p></details>
+   <details><summary>كم السعر؟</summary><p>السعر حسب الطلب ونوع العقار والمساحة. تواصل معنا ونرسل لك عرض سعر واضح.</p></details>
+   <details><summary>هل تخدمون خارج جدة؟</summary><p>نعم، نخدم جدة والرياض والدمام. تواصل معنا لتأكيد الموعد في مدينتك.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="wrap">
+  <div class="sec-head"><div class="k">تواصل معنا</div><h2>احجز فحصك أو اطلب عرض سعر لمبناك</h2></div>
+  <div class="box">
+   <div class="info">
+    <img src="logo-white.webp" alt="" style="height:54px;margin-bottom:20px">
+    <h3>نرد عليك بسرعة</h3>
+    <p>أوقات العمل من 9 صباحاً إلى 9 مساءً.</p>
+    <a class="row" href="https://wa.me/966544154030" target="_blank" rel="noopener"><span>واتساب</span><b class="en">+966 54 415 4030</b></a>
+    <a class="row" href="tel:+966544154030"><span>جوال</span><b class="en">054 415 4030</b></a>
+    <a class="row" href="mailto:abdulkarim@ada-alanzimah.com"><span>البريد</span><b class="en">abdulkarim@ada-alanzimah.com</b></a>
+    <a class="row" href="#cities"><span>المدن</span><b>جدة • الرياض • الدمام</b></a>
+   </div>
+   <form id="bookForm">
+    <div><label for="f-name">الاسم</label><input id="f-name" required></div>
+    <div><label for="f-phone">رقم الجوال</label><input id="f-phone" type="tel" required placeholder="05xxxxxxxx"></div>
+    <div><label for="f-svc">الخدمة</label><select id="f-svc"><option>فحص شقة</option><option>فحص فيلا</option><option>إدارة وصيانة مرافق</option><option>خدمات الطاقة</option><option>الخدمات الهندسية</option></select></div>
+    <div><label for="f-city">المدينة</label><select id="f-city"><option>جدة</option><option>الرياض</option><option>الدمام</option></select></div>
+    <div><label for="f-area">الحي</label><input id="f-area"></div>
+    <div><label for="f-date">التاريخ المفضل</label><input id="f-date" type="date"></div>
+    <div class="full"><label for="f-msg">تفاصيل إضافية (نوع المبنى، المساحة، الموعد…)</label><textarea id="f-msg"></textarea></div>
+    <button class="btn btn-gold full" type="submit">إرسال الطلب عبر واتساب</button>
+    <a class="full form-note" id="mailLink" href="#">أو أرسل الطلب بالبريد الإلكتروني</a>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <img src="logo-white.webp" alt="أداء الأنظمة">
+  <div>مؤسسة أداء الأنظمة لإدارة المرافق • سجل تجاري 7053277740</div>
+  <div>© <span id="yr"></span> جميع الحقوق محفوظة</div>
+ </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/966544154030?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D8%AD%D8%B5" target="_blank" rel="noopener" aria-label="واتساب">
+ <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-svc').value=a.dataset.svc;});});
+function msg(){var g=function(i){return document.getElementById(i).value.trim();};
+ return 'طلب جديد من الموقع\nالاسم: '+g('f-name')+'\nالجوال: '+g('f-phone')+'\nالخدمة: '+g('f-svc')+'\nالمدينة: '+g('f-city')+'\nالحي: '+g('f-area')+'\nالتاريخ المفضل: '+g('f-date')+'\nتفاصيل: '+g('f-msg');}
+document.getElementById('bookForm').addEventListener('submit',function(e){e.preventDefault();window.open('https://wa.me/966544154030?text='+encodeURIComponent(msg()),'_blank');});
+document.getElementById('mailLink').addEventListener('click',function(e){e.preventDefault();location.href='mailto:abdulkarim@ada-alanzimah.com?subject='+encodeURIComponent('طلب فحص من الموقع')+'&body='+encodeURIComponent(msg());});
+</script>
+</body>
+</html>
